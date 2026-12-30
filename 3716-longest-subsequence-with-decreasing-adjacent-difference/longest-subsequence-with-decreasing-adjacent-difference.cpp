@@ -1,21 +1,30 @@
 class Solution {
 public:
     int longestSubsequence(vector<int>& nums) {
+        int n=nums.size();
+        vector<vector<pair<int,int>>> dp(303,vector<pair<int,int>>(303,{0,0}));
+        int ans =0;
+        
+        for(int i=0;i<n;i++){
+            int mx = 0;
+            for(int j=300;j>=0;j--){
+                int prevL = nums[i] - j;
+                int prevG = nums[i] + j;
+                int cur = 0;
+                if(prevL>=0){
+                    int l = 1 + dp[prevL][j].second;
+                    cur = max(cur,l);
+                }
+                if(prevG<=300){
+                    int l = 1 + dp[prevG][j].second;
+                    cur = max(cur,l);
+                }
+                mx = max(mx,cur);
+                dp[nums[i]][j] = {cur,mx};
+                            ans = max(ans,mx);
 
-        int res = 0;
-        vector<vector<int>> dp(301, vector<int>(301, 0));
-        for (int i = nums.size() - 1; i >= 0; --i) {
-            for (int nextNum = 1; nextNum <= 300; ++nextNum) {
-                int diff = abs(nums[i] - nextNum);
-                dp[nums[i]][diff] =
-                    max(dp[nums[i]][diff], dp[nextNum][diff] + 1);
-            }
-            for (int diff = 1; diff < 300; ++diff) {
-                dp[nums[i]][diff] =
-                    max(dp[nums[i]][diff], dp[nums[i]][diff - 1]);
-                res = max(res, dp[nums[i]][diff]);
             }
         }
-        return res;
+        return ans;
     }
 };
