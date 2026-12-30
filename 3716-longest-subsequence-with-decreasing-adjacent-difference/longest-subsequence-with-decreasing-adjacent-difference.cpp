@@ -2,7 +2,7 @@ class Solution {
 public:
     int longestSubsequence(vector<int>& nums) {
         int n=nums.size();
-        vector<vector<pair<int,int>>> dp(303,vector<pair<int,int>>(303,{0,0}));
+        vector<vector<pair<int,int>>> dp(301,vector<pair<int,int>>(301,{0,0}));
         int ans =0;
         
         for(int i=0;i<n;i++){
