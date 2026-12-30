@@ -7,7 +7,7 @@ public:
         
         for(int i=0;i<n;i++){
             int mx = 0;
-            for(int j=300;j>=0;j--){
+            for(int j=299;j>=0;j--){
                 int prevL = nums[i] - j;
                 int prevG = nums[i] + j;
                 int cur = 0;
